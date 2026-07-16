@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Megha Panwar · Laravel Developer Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      padding-top: 70px;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      background: #f8fafc;
+    }
+
+    /* Blurred background */
+    .bg-blur-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23e0e7ff;stop-opacity:0.5"/><stop offset="50%25" style="stop-color:%23f0f4ff;stop-opacity:0.4"/><stop offset="100%25" style="stop-color:%23dbeafe;stop-opacity:0.3"/></linearGradient></defs><rect width="1200" height="800" fill="url(%23g)"/><circle cx="200" cy="150" r="150" fill="%23bfdbfe" opacity="0.2"/><circle cx="900" cy="600" r="200" fill="%2393c5fd" opacity="0.15"/></svg>');
+      background-size: cover;
+      background-position: center;
+      filter: blur(70px);
+      z-index: -2;
+      opacity: 0.85;
+    }
+
+    .bg-gradient-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(241,245,249,0.6) 0%, rgba(255,255,255,0.7) 40%, rgba(224,231,255,0.5) 100%);
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 2px 20px rgba(37,99,235,0.04);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(37,99,235,0.06);
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #1e3a8a;
+    }
+    .logo span { color: #2563eb; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 550;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      position: relative;
+      padding: 0.3rem 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2563eb;
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: #2563eb; }
+
+    /* Container */
+    .container {
+      margin: 0 auto;
+      padding: 0 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 1.8rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 15px 35px rgba(37,99,235,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      animation: fadeInUp 0.7s ease-out;
+      transition: all 0.3s;
+    }
+    .hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px rgba(37,99,235,0.1);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .name-title h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .typing-badge {
+      background: #eef2ff;
+      color: #2563eb;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      border: 1px solid #c7d2fe;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .contact-links a, .contact-pill {
+      background: rgba(248,250,252,0.8);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    .contact-links a:hover {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .avatar-circle {
+      width: 85px;
+      height: 85px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 15px 30px rgba(37,99,235,0.25);
+      animation: floatAvatar 3.5s infinite ease-in-out;
+    }
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,255,0.7);
+      transition: all 0.35s;
+      animation: fadeInUp 0.7s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: #2563eb;
+      transition: height 0.4s ease;
+      border-radius: 0 3px 3px 0;
+    }
+    .card:hover::before { height: 100%; }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(37,99,235,0.08);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0f172a;
+    }
+    h2 i {
+      color: #2563eb;
+      background: #eef2ff;
+      padding: 0.4rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skill-tag {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 550;
+      border: 1px solid #e0e7ff;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.25);
+    }
+
+    .skill-category {
+      margin-bottom: 0.7rem;
+    }
+    .skill-category strong {
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #334155;
+    }
+
+    .exp-item {
+      margin-bottom: 1rem;
+      padding-left: 0.8rem;
+      border-left: 2px solid #e0e7ff;
+      transition: all 0.3s;
+    }
+    .exp-item:hover { border-left-color: #2563eb; padding-left: 1rem; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .exp-title { font-weight: 700; font-size: 1rem; }
+    .exp-company { font-weight: 600; color: #2563eb; font-size: 0.85rem; }
+    .exp-date {
+      background: #f1f5f9;
+      padding: 0.2rem 0.7rem;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .exp-desc {
+      color: #475569;
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Project Cards Detailed */
+    .project-detailed {
+      background: rgba(250,251,255,0.7);
+      border-radius: 1rem;
+      padding: 1.2rem;
+      border: 1px solid #eef2ff;
+      transition: all 0.3s;
+      margin-bottom: 1rem;
+    }
+    .project-detailed:hover {
+      background: white;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.04);
+      transform: translateY(-2px);
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+    .project-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .project-links a {
+      color: #2563eb;
+      font-size: 0.75rem;
+      text-decoration: none;
+      background: #eef2ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .project-links a:hover {
+      background: #2563eb;
+      color: white;
+    }
+    .project-stack {
+      background: rgba(37,99,235,0.07);
+      color: #2563eb;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 15px;
+      display: inline-block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .project-desc {
+      color: #475569;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .project-desc ul {
+      margin-top: 0.3rem;
+      padding-left: 1.2rem;
+    }
+    .project-desc ul li {
+      margin-bottom: 0.15rem;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 650px) {
+      .nav-container { flex-direction: column; gap: 0.5rem; }
+      .hero { flex-direction: column; text-align: center; }
+      .name-title h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur-overlay"></div>
+  <div class="bg-gradient-layer"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">Megha<span>Panwar</span></div>
+      <div class="nav-links">
+        <a href="#home" class="nav-item active">Home</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#education" class="nav-item">Education</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Home -->
+    <section id="home" class="hero">
+      <div>
+        <div class="name-title"><h1>Megha Panwar</h1></div>
+        <span class="typing-badge" id="typing-text"></span>
+        <div class="contact-links">
+          <span class="contact-pill"><i class="fas fa-map-pin"></i> Dehradun</span>
+          <a href="tel:+917457073466"><i class="fas fa-phone-alt"></i> +91 7457073466</a>
+          <a href="mailto:meghapanwar2004@gmail.com"><i class="fas fa-envelope"></i> meghapanwar2004@gmail.com</a>
+          <a href="https://github.com/megha-panwar" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/megha-panwar-22b534267" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+        <p style="margin-top:0.8rem; color:#475569; font-size:0.88rem; max-width:500px;">
+          Laravel Developer with 2+ years building scalable web apps, e-commerce, booking systems & CRM. Currently at Mascot Software.
+        </p>
+      </div>
+      <div class="avatar-circle">MP</div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="card">
+      <h2><i class="fas fa-code"></i> Technical Skills</h2>
+      <div class="skill-category"><strong>Languages</strong><div class="skill-tags"><span class="skill-tag">PHP</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">SQL</span></div></div>
+      <div class="skill-category"><strong>Frameworks</strong><div class="skill-tags"><span class="skill-tag">Laravel</span><span class="skill-tag">CodeIgniter</span><span class="skill-tag">Tailwind</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">Livewire</span></div></div>
+      <div class="skill-category"><strong>Tools & APIs</strong><div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">Git</span><span class="skill-tag">Postman</span><span class="skill-tag">Stripe</span><span class="skill-tag">Razorpay</span><span class="skill-tag">Google Maps</span><span class="skill-tag">Shiprocket</span></div></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="card">
+      <h2><i class="fas fa-briefcase"></i> Experience</h2>
+      <div class="exp-item">
+        <div class="exp-header"><span class="exp-title">Laravel Developer</span><span class="exp-date">Sep 2025 – Present</span></div>
+        <div class="exp-company">Mascot Software, Dehradun</div>
+        <p class="exp-desc">Developing scalable CRM systems and multi-theatre booking platforms. Implementing secure payment gateways (Stripe, Razorpay). Optimizing backend performance and real-time data management with dynamic features.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><span class="exp-title">PHP Developer (Laravel & CodeIgniter)</span><span class="exp-date">May 2024 – Sep 2025</span></div>
+        <div class="exp-company">Pearl Organisation, Dehradun</div>
+        <p class="exp-desc">Built ERP systems, CRM solutions, taxi booking platforms, and multi-school education portals. Designed comprehensive admin panels for managing users, bookings, and business operations. Developed e-commerce and construction-based websites.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header"><span class="exp-title">Web Development Intern</span><span class="exp-date">Dec 2023 – Apr 2024</span></div>
+        <div class="exp-company">Virtuemantra Technologies, Dehradun</div>
+        <p class="exp-desc">Worked on live Laravel and CodeIgniter projects. Assisted in developing and updating admin panels for user and data management. Gained hands-on experience in real-time project workflows and debugging.</p>
+      </div>
+    </section>
+
+    <!-- Projects Detailed -->
+    <section id="projects" class="card">
+      <h2><i class="fas fa-laptop-code"></i> Key Projects</h2>
+      
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">Bilbaro.com - Event Management & Cinema Ticket Booking</span>
+          <div class="project-links">
+            <a href="https://dev.bilbaro.com" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+          </div>
+        </div>
+        <span class="project-stack">Laravel · PHP · MySQL · JavaScript · HTML · CSS</span>
+        <div class="project-desc">
+          A comprehensive event management and cinema ticket booking platform built with Laravel. Features include user registration with secure authentication, event creation and management, real-time ticket booking with seat selection, booking history, and admin dashboard for managing events and users. Implemented robust role-based access control (RBAC) for different user types.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">Biglietti Theater Booking - Online Ticket Reservation</span>
+        </div>
+        <span class="project-stack">Laravel · PHP · MySQL · JavaScript · HTML · CSS</span>
+        <div class="project-desc">
+          An online movie ticket booking system with real-time seat selection functionality. Integrated secure payment gateway (Stripe/Razorpay) for seamless transactions. Features include movie listings, showtime management, interactive seat map, booking confirmation with email notifications, and admin panel for theater management.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">Landmark E-commerce - Online Shopping Platform</span>
+        </div>
+        <span class="project-stack">CodeIgniter · PHP · MySQL · JavaScript · HTML · CSS</span>
+        <div class="project-desc">
+          A full-featured e-commerce website with comprehensive product management, shopping cart system, and secure checkout process. Integrated payment gateway for online transactions and complete order management system. Optimized database queries and implemented caching for better performance and user experience.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">RK-Enterprises - Online Taxi Booking Platform</span>
+        </div>
+        <span class="project-stack">CodeIgniter · PHP · MySQL · JavaScript · Google Maps API</span>
+        <div class="project-desc">
+          Developed core features of a taxi booking system including ride booking, driver management, and trip tracking. Integrated Google Maps API for real-time location tracking, nearby taxi availability display, and distance-based fare calculation. Built admin panel for managing bookings, drivers, trip details, and earnings reports.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">Shopping E-commerce Platform</span>
+        </div>
+        <span class="project-stack">Laravel · PHP · MySQL · JavaScript · AJAX · HTML · CSS</span>
+        <div class="project-desc">
+          Developed and maintained core e-commerce features including dynamic product listing with filters, AJAX-based cart functionality, and order management system. Assisted in payment gateway integration for secure transactions. Performed bug fixing and performance optimization including query optimization and asset minification.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">India Right Store - E-commerce Platform</span>
+        </div>
+        <span class="project-stack">CodeIgniter · PHP · MySQL · JavaScript · Shiprocket API</span>
+        <div class="project-desc">
+          Built and maintained core e-commerce platform features with product listing and cart functionality. Implemented complete order management system for handling customer orders and status updates. Integrated Shiprocket API for automated shipment tracking, delivery management, and real-time shipping rate calculation.
+        </div>
+      </div>
+
+      <div class="project-detailed">
+        <div class="project-header">
+          <span class="project-name">Sanskaar Public School - School Management Platform</span>
+        </div>
+        <span class="project-stack">CodeIgniter · PHP · MySQL · JavaScript · HTML · CSS</span>
+        <div class="project-desc">
+          Developed and maintained online examination and result management module for students. Built admin panel features for comprehensive student data management, academic records, and report generation. Improved system performance through database optimization and fixed critical bugs to ensure smooth user experience for staff and students.
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="card">
+      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+        <div>
+          <strong>B.Sc. Information Technology</strong><br>
+          <span style="font-size:0.85rem; color:#475569;">HNBG University, MIT Rishikesh, Uttarakhand</span>
+        </div>
+        <span class="exp-date">2021 – 2024</span>
+      </div>
+    </section>
+
+    <footer>Megha Panwar © 2025 · <a href="https://github.com/megha-panwar" style="color:#2563eb; text-decoration:none;">GitHub</a> · <a href="https://www.linkedin.com/in/megha-panwar-22b534267" style="color:#2563eb; text-decoration:none;">LinkedIn</a></footer>
+  </div>
+
+  <script>
+    (function() {
+      const typingElement = document.getElementById('typing-text');
+      const roles = ['Laravel Developer', 'PHP Specialist', 'API Integrator', 'Full-Stack Builder'];
+      let roleIndex = 0, charIndex = 0, isDeleting = false;
+      
+      function typeEffect() {
+        const current = roles[roleIndex];
+        typingElement.textContent = isDeleting ? current.substring(0, charIndex-1) : current.substring(0, charIndex+1);
+        charIndex += isDeleting ? -1 : 1;
+        
+        if (!isDeleting && charIndex === current.length) setTimeout(() => isDeleting = true, 1500);
+        else if (isDeleting && charIndex === 0) { isDeleting = false; roleIndex = (roleIndex+1)%roles.length; }
+        setTimeout(typeEffect, isDeleting ? 35 : 85);
+      }
+      typeEffect();
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-item');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (pageYOffset >= s.offsetTop - 110) current = s.getAttribute('id'); });
+        navLinks.forEach(l => { l.classList.remove('active'); if(l.getAttribute('href')===`#${current}`) l.classList.add('active'); });
+      });
+      navLinks.forEach(l => l.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.getElementById(l.getAttribute('href').substring(1));
+        if(t) window.scrollTo({top: t.offsetTop-80, behavior:'smooth'});
+      }));
+    })();
+  </script>
+</body>
+</html>
